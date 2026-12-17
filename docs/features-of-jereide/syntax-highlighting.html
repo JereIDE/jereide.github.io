@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "../searchindex-b7503c87.js";
+            window.path_to_searchindex_js = "../searchindex-c49adcb1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-91851ab4.js"></script>
@@ -186,18 +186,34 @@
 <h2 id="language-support"><a class="header" href="#language-support">Language Support</a></h2>
 <p>Syntax definitions are stored as JSON files in the app’s <code>data</code> directory. The following languages are built-in:</p>
 <ul>
-<li>Rust</li>
-<li>Python</li>
+<li>C</li>
+<li>C#</li>
+<li>C++</li>
+<li>CSS</li>
+<li>Go</li>
 <li>HTML</li>
-<li>Markdown</li>
+<li>Java</li>
+<li>JavaScript</li>
 <li>JSON</li>
+<li>Kotlin</li>
+<li>Markdown</li>
+<li>Python</li>
+<li>Ruby</li>
+<li>Rust</li>
+<li>Scala</li>
+<li>Shell</li>
+<li>SQL</li>
+<li>Swift</li>
+<li>TOML</li>
+<li>TypeScript</li>
+<li>YAML</li>
 </ul>
 <p>Other languages are coming, but if you really need support for one right now, look below.</p>
 <h2 id="custom-language-support"><a class="header" href="#custom-language-support">Custom Language Support</a></h2>
 <p>You could make AI generate a highlighting JSON file based on the ones already implemented.</p>
 <blockquote class="blockquote-tag blockquote-tag-important">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
-<p>Because some languages have complex syntax and is hard to highlight by plain regex(for example, Markdown and HTML), it would take some code editing to implement for these languages. Make sure your language is completely highlightable by plain regex.</p>
+<p>Because some languages have complex syntax and is hard to highlight by plain regex, it would take some code editing to implement for these languages. Make sure your language is completely highlightable by plain regex.</p>
 </blockquote>
 <p>Modify the app’s <code>data</code> directory. Create a new JSON file and define the highlighting for your definition. Then you edit <code>languages.json</code> to point to the new file.</p>
 
