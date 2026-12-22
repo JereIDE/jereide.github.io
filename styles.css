@@ -408,6 +408,10 @@ h1 {
     color: #222;
 }
 
+.release-body a.mention {
+    font-weight: bold;
+}
+
 .release-body h1,
 .release-body h2,
 .release-body h3,

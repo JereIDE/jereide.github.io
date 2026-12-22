@@ -82,6 +82,92 @@ function convertAlerts(html) {
   return wrapper.innerHTML;
 }
 
+const REPO_URL = "https://github.com/JereIDE/JereIDE";
+
+function linkifyReleaseContent(html) {
+  const wrapper = document.createElement("div");
+  wrapper.innerHTML = html;
+
+  // Fix relative links from GitHub-flavoured markdown
+  wrapper.querySelectorAll("a[href]").forEach((a) => {
+    const href = a.getAttribute("href") || "";
+    if (href.startsWith("#")) {
+      const match = href.match(/^#(\d+)$/);
+      if (match) {
+        a.setAttribute("href", `${REPO_URL}/pull/${match[1]}`);
+      }
+    } else if (href.startsWith("/")) {
+      a.setAttribute("href", `https://github.com${href}`);
+    }
+  });
+
+  // Turn plain @mentions and #123 references into links
+  const walker = document.createTreeWalker(wrapper, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      if (parent.closest("a, code, pre, script, style")) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  const pattern =
+    /(^|[^\w/@])(@[A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))|(^|[^\w/#])(#\d+)\b/g;
+
+  for (const node of textNodes) {
+    const text = node.nodeValue;
+    if (!text || (!text.includes("@") && !text.includes("#"))) continue;
+
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(text)) !== null) {
+      const prefix = match[1] || match[3] || "";
+      const mention = match[2];
+      const issueRef = match[4];
+
+      if (match.index > lastIndex) {
+        fragment.appendChild(
+          document.createTextNode(text.slice(lastIndex, match.index)),
+        );
+      }
+      if (prefix) {
+        fragment.appendChild(document.createTextNode(prefix));
+      }
+
+      const anchor = document.createElement("a");
+      if (mention) {
+        const username = mention.slice(1).replace(/-+$/, "");
+        anchor.href = `https://github.com/${username}`;
+        anchor.textContent = `@${username}`;
+        anchor.className = "mention";
+      } else {
+        anchor.href = `${REPO_URL}/pull/${issueRef.slice(1)}`;
+        anchor.textContent = issueRef;
+      }
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      fragment.appendChild(anchor);
+
+      lastIndex = match.index + match[0].length;
+    }
+
+    if (lastIndex === 0) continue;
+    if (lastIndex < text.length) {
+      fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+    node.parentNode.replaceChild(fragment, node);
+  }
+
+  return wrapper.innerHTML;
+}
+
 function labelAsset(name) {
   // Try to make a readable label from the filename, preserving important details
   let label = name;
@@ -141,6 +227,7 @@ function renderRelease(release, index) {
     if (typeof marked !== "undefined" && typeof marked.parse === "function") {
       bodyHtml = marked.parse(release.body || "");
       bodyHtml = convertAlerts(bodyHtml);
+      bodyHtml = linkifyReleaseContent(bodyHtml);
     } else {
       bodyHtml = "<pre>" + escapeHtml(release.body || "") + "</pre>";
     }
