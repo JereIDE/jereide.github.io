@@ -409,7 +409,8 @@ h1 {
 }
 
 .release-body a.mention {
-    font-weight: bold;
+    font-weight: 900;
+    -webkit-text-stroke: 0.35px currentColor;
 }
 
 .release-body h1,
