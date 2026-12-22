@@ -1,6 +1,7 @@
 const releasesList = document.getElementById("releases-list");
 const jumpTo = document.getElementById("jump-to");
 const navbar = document.querySelector(".navbar");
+const scrollTopButton = document.getElementById("scroll-top");
 
 // --- Navbar scroll behavior (same as home page) ---
 window.addEventListener(
@@ -17,6 +18,10 @@ window.addEventListener(
         navbar.classList.remove("navbar-fixed");
         document.body.style.paddingTop = "";
       }
+    }
+
+    if (scrollTopButton) {
+      scrollTopButton.classList.toggle("visible", window.scrollY > 500);
     }
   },
   { passive: true },
@@ -270,3 +275,15 @@ jumpTo.addEventListener("change", function () {
     location.hash = this.value;
   }
 });
+
+if (scrollTopButton) {
+  scrollTopButton.addEventListener("click", function () {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  });
+}
