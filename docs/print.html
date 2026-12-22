@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-c49adcb1.js";
+            window.path_to_searchindex_js = "searchindex-8dcf70da.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-91851ab4.js"></script>
@@ -198,6 +198,10 @@
 <h2 id="macos"><a class="header" href="#macos">macOS</a></h2>
 <p><strong>Requirements: macOS 12+, Intel or Apple Silicon</strong></p>
 <p>To install on macOS, go to the <a href="https://jereide.github.io/releases">download page</a>. Scroll to the version you prefer(I recommend the latest, because JereIDE is highly unstable and can have fatal bugs in older versions) and select in the dropdown either macOS Apple Silicon or Intel.</p>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>I did not pay for an Apple Developer subscription and the app is not notarized, meaning that macOS will block JereIDE if you try to open it. I am working on an installation script but for now, follow the steps below.<br><strong>macOS 12-macOS 14:</strong><br>Right click the downloaded app and select “Open”. DO NOT DOUBLE CLICK. In the warning dialog, select a button like “Open Anyway” and you’re done!<br><strong>macOS 15+:</strong><br>Sorry, but after the Gatekeeper trick got patched, you have to go through much more complicated steps. Double click the downloaded binary, click “OK” when it’s blocked, and go to System Settings &gt; Privacy &amp; Security. Scroll down to see a message saying “JereIDE was blocked” and click “Open Anyway”. In the dialog, click “Open”.</p>
+</blockquote>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
 <p>Note that even though macOS 27 drops support for Intel entirely, JereIDE will continue to support Intel devices and older macOS versions for quite a while because I am using an old laptop.</p>
@@ -391,6 +395,7 @@ The first option is non-functional, but the second and third work.</p>
 <p>Github: <a href="https://github.com/Jeremy-Qian">Jeremy-Qian</a><br>GitHub Org: <a href="https://github.com/jereide">JereIDE</a></p>
 <h2 id="credits"><a class="header" href="#credits">Credits</a></h2>
 <p>Thanks to the people who developed mdBook, egui, and the people who developed everything in the dependency tree! These crates are awesome!</p>
+<p>Thanks LelelelingStudio(David Zhao) for helping me recover my GitHub account so that I can work on JereIDE again!</p>
 <p>And thanks to Dependabot for being the only one who submits PRs to me.</p>
 
                     </main>
